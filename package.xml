@@ -1,11 +1,24 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>open_vins_simulation_bridge</name>
-  <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="luisfelipe_messias@hotmail.com">root</maintainer>
-  <license>TODO: License declaration</license>
+  <name>openvins_aas_bridge</name>
+  <version>0.1.0</version>
+  <description>
+    OpenVINS launcher and odometry evaluator for the Aerial Autonomy Stack
+    (AAS) simulation. Runs ov_msckf on Gazebo camera/IMU topics and compares
+    OpenVINS, ArduPilot EKF (via MAVROS), and ground-truth odometry.
+  </description>
+  <maintainer email="luisfelipe_messias@hotmail.com">Luis Messias</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ov_msckf</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
