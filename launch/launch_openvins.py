@@ -14,6 +14,7 @@ def _launch_setup(context):
     # Namespace each drone's estimator so topics don't collide in a swarm:
     # /drone_<id>/<namespace>/...
     full_namespace = f'drone_{drone_id}/{namespace}' if drone_id else namespace
+    plot_output_path = '/workspace/src/plot_ov_gt.png'
 
     return [
         Node(
@@ -24,6 +25,18 @@ def _launch_setup(context):
             parameters=[
                 {'use_sim_time': True},
                 {'config_path': config_path},
+            ],
+        ),
+        Node(
+            package='openvins_aas_bridge',
+            executable='plot_error',
+            namespace=full_namespace,
+            output='screen',
+            parameters=[
+                {'ov_topic': f'/{full_namespace}/odomimu'},
+                {'ap_topic': '/mavros/local_position/odom'},
+                {'gt_topic': '/gz_raw/ground_truth/odometry'},
+                {'output_path': plot_output_path},
             ],
         ),
     ]

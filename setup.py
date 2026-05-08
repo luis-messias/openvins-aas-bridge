@@ -33,6 +33,7 @@ setup(
     entry_points={
         'console_scripts': [
             'plot_error = openvins_aas_bridge.plot_error:main',
+            'drone_commander = openvins_aas_bridge.drone_commander:entry_point',
         ],
     },
 )
