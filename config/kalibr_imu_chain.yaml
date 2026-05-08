@@ -11,7 +11,7 @@ imu0:
   gyroscope_random_walk: 0.0003 
   rostopic: /gz_raw/imu
   time_offset: 0.00094
-  update_rate: 11.0
+  update_rate: 200.0
   model: "kalibr"
   Tw:
     - [1.0, 0.0, 0.0]

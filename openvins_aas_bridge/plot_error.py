@@ -257,6 +257,9 @@ def _render(node: PlotNode) -> None:
         ov_valid = ~np.isnan(ov_array[:, 0]) if ov_array.size else np.zeros(n, dtype=bool)
         ap_valid = ~np.isnan(ap_array[:, 0]) if ap_array.size else np.zeros(n, dtype=bool)
 
+        ov_array[:, 1] = -ov_array[:, 1]
+        ov_array[:, 2] = -ov_array[:, 2]
+        
         for ax in (ax_xy, ax_xyz, ax_err, ax_z):
             ax.cla()
 
