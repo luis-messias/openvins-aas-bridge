@@ -1,0 +1,116 @@
+steps:
+  - action: takeoff
+    params:
+      takeoff_altitude: 7
+      vtol_transition_heading: 330.0
+      vtol_loiter_nord: 200.0
+      vtol_loiter_east: 100.0
+      vtol_loiter_alt: 120.0
+    timeout: 30.0
+
+  - action: wait
+    params:
+      duration: 2.0
+
+  - action: reposition
+    params:
+      east: 25.0
+      north: 0.0
+      altitude: 5.0
+    timeout: 10.0
+
+  - action: wait
+    params:
+      duration: 5.0
+
+  - action: reposition
+    params:
+      east: 25.0
+      north: 20.0
+      altitude: 5.0
+    timeout: 10.0
+
+  - action: wait
+    params:
+      duration: 5.0
+
+  - action: reposition
+    params:
+      east: 27.0
+      north: -10.0
+      altitude: 5.0
+    timeout: 10.0
+
+  - action: wait
+    params:
+      duration: 5.0
+
+  - action: reposition
+    params:
+      east: 28.0
+      north: 0.0
+      altitude: 5.0
+    timeout: 10.0
+
+  - action: wait
+    params:
+      duration: 5.0
+
+  - action: reposition
+    params:
+      east: 0.0
+      north: 0.0
+      altitude: 5.0
+    timeout: 10.0
+
+  - action: land
+    params:
+      landing_altitude: 5.0
+      vtol_transition_heading: 60.0
+    timeout: 30.0
+
+
+  # - action: orbit
+  #   params:
+  #     east: 500.0
+  #     north: 0.0
+  #     altitude: 150.0
+  #     radius: 200.0d
+  #   timeout: 60.0
+
+  # - action: wait
+  #   params:
+  #     duration: 30.0
+
+
+
+  # - action: wait
+  #   params:
+  #     duration: 30.0
+
+  # - action: speed
+  #   params:
+  #     speed: 16.0
+  #   timeout: 10.0
+
+  # - action: wait
+  #   params:
+  #     duration: 5.0
+
+  # - action: reposition
+  #   params:
+  #     east: 200.0
+  #     north: -200.0
+  #     altitude: 80.0
+  #   timeout: 10.0
+
+  # - action: wait
+  #   params:
+  #     duration: 30.0
+
+  # - action: offboard
+  #   params:
+  #     offboard_setpoint_type: 1
+  #     max_duration_sec: 5.0
+  #   timeout: 10.0
+
