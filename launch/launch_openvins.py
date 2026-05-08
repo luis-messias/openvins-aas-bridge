@@ -8,6 +8,10 @@ from launch_ros.actions import Node
 
 def _launch_setup(context):
     config_path = LaunchConfiguration('config_path').perform(context)
+    gt_topic = LaunchConfiguration('gt_topic').perform(context)
+    gt_type = LaunchConfiguration('gt_type').perform(context)
+    compare_topic = LaunchConfiguration('compare_topic').perform(context)
+    compare_label = LaunchConfiguration('compare_label').perform(context)
     namespace = LaunchConfiguration('namespace').perform(context)
     drone_id = LaunchConfiguration('drone_id').perform(context)
 
@@ -34,8 +38,10 @@ def _launch_setup(context):
             output='screen',
             parameters=[
                 {'ov_topic': f'/{full_namespace}/odomimu'},
-                {'ap_topic': '/mavros/local_position/odom'},
-                {'gt_topic': '/gz_raw/ground_truth/odometry'},
+                {'gt_topic': gt_topic},
+                {'gt_type': gt_type},
+                {'compare_topic': compare_topic},
+                {'compare_label': compare_label},
                 {'output_path': plot_output_path},
             ],
         ),
@@ -56,6 +62,26 @@ def generate_launch_description() -> LaunchDescription:
                 'namespace',
                 default_value='ov_msckf',
                 description='Inner namespace for the ov_msckf node (per-drone).',
+            ),
+            DeclareLaunchArgument(
+                'gt_topic',
+                default_value='/gz_raw/ground_truth/odometry',
+                description='Ground-truth topic for plotting.',
+            ),
+            DeclareLaunchArgument(
+                'gt_type',
+                default_value='odometry',
+                description='Ground-truth message type: odometry or transform_stamped.',
+            ),
+            DeclareLaunchArgument(
+                'compare_topic',
+                default_value='/mavros/local_position/odom',
+                description='Optional comparator odom topic (empty disables comparator plot).',
+            ),
+            DeclareLaunchArgument(
+                'compare_label',
+                default_value='MAVROS',
+                description='Label used for comparator odom in plot legend.',
             ),
             DeclareLaunchArgument(
                 'drone_id',
